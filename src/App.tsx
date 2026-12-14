@@ -603,7 +603,7 @@ function AppInfo() {
     <div className="flex min-h-0 flex-1 flex-col justify-center gap-1 text-sm text-muted-foreground">
       <div className="font-[family-name:var(--font-display)] text-lg tracking-widest text-foreground">R3x MOBILE</div>
       <div>M-Industries · mindustries.org</div>
-      <div className="text-xs">Basis: R34 OS 3.221 · Nissan Consult I über Bluetooth (SPP)</div>
+      <div className="text-xs">Basis: R3x OS 3.221 · Nissan Consult I über Bluetooth (SPP)</div>
     </div>
   );
 }

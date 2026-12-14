@@ -1,9 +1,62 @@
-MIT License
+R3x Mobile – Freeware License Agreement
 
-Copyright (c) 2026 M-Industries
+Copyright (c) 2026 M-Industries LLC. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+R3x Mobile (the "Software") is proprietary software of M-Industries LLC
+("M-Industries"). It is licensed, not sold. By installing or using the
+Software you agree to this agreement.
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+1. License grant
+   M-Industries grants you a free, non-exclusive, non-transferable,
+   revocable license to install and use the unmodified Software, as
+   distributed by M-Industries, for personal and non-commercial purposes.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+2. Restrictions
+   Unless M-Industries has given its prior written consent, you may not:
+   a) copy, modify, translate, adapt or create derivative works of the
+      Software or of its source code, user interface, graphics or logos;
+   b) decompile, disassemble or reverse engineer the Software, except
+      to the extent that applicable law expressly permits this;
+   c) sell, rent, lease, sublicense or otherwise commercially exploit
+      the Software;
+   d) distribute the Software or make it available to third parties
+      through any channel other than those operated by M-Industries;
+   e) remove or alter any copyright notice, trademark or branding,
+      including the names "R3x Mobile", "R3x OS" and "M-Industries".
+
+3. Source code
+   Access to the source code, where granted, is for review purposes only
+   and does not grant any of the rights restricted in section 2.
+
+4. Third-party components
+   The Software contains third-party components that are licensed under
+   their own terms (see THIRD_PARTY_NOTICES.md and public/licenses/).
+   Those terms apply to those components and are not limited by this
+   agreement.
+
+5. Use in vehicles
+   The Software only reads data from the vehicle's engine control unit
+   and does not write to it. Do not operate the Software while driving.
+   Comply with all traffic laws. You use the Software at your own risk.
+
+6. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+7. Limitation of liability
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL M-INDUSTRIES
+   BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING DAMAGE
+   TO VEHICLES, ENGINES OR OTHER PROPERTY, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+8. Termination
+   This license ends automatically if you breach any of its terms. On
+   termination you must stop using the Software and delete all copies.
+
+9. Earlier versions
+   Versions of the Software published before December 14, 2026 under
+   the MIT License remain available under that license for those
+   versions only. This agreement applies to all later versions.
+
+Contact: M-Industries LLC – mindustries.org

@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-R34 MFD (M-Industries) ships the following third-party components. The full license texts are in `ui/licenses/` (source: `web/public/licenses/`).
+R3x Mobile (M-Industries LLC) ships the following third-party components. The full license texts are in `public/licenses/`.
 
 ## Fonts – SIL Open Font License 1.1
 The fonts are bundled unmodified as WOFF/WOFF2 files (via Fontsource). Under the OFL they may be used, embedded and redistributed freely; they may not be sold on their own.
@@ -24,6 +24,7 @@ The fonts are bundled unmodified as WOFF/WOFF2 files (via Fontsource). Under the
 | Leaflet | 1.9.4 | BSD-2-Clause, (c) 2010-2023 Volodymyr Agafonkin, (c) 2010-2011 CloudMade | leaflet-BSD-2-Clause.txt |
 | Tailwind CSS (generated CSS) | 4.3.5 | MIT, (c) Tailwind Labs, Inc. | tailwindcss-MIT.txt |
 | tw-animate-css | 1.4.0 | MIT | tw-animate-css-MIT.txt |
+| Capacitor (core, android, geolocation) | 8.x | MIT, (c) Drifty Co. / Ionic | capacitor-MIT.txt |
 
 ## Map data and services
 - Map tiles and place search: © OpenStreetMap contributors, data under the Open Database License (ODbL), https://www.openstreetmap.org/copyright. The attribution is shown on the map.

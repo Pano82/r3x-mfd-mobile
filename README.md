@@ -1,35 +1,58 @@
-# R3x Mobile 4.0 (beta)
+# R3x Mobile
 
-Android-App von M-Industries (mindustries.org): die Oberfläche von **R34 OS 3.221** direkt auf dem Handy, ohne Raspberry Pi.
-Live-Daten des Nissan Skyline (R32/R33/R34, Nissan Consult I) über einen Bluetooth-Consult-Adapter. Die App liest nur und schreibt nichts ins Steuergerät.
+Live engine data for the Nissan Skyline R32 / R33 / R34 on your Android phone – no Raspberry Pi needed.
+The mobile edition of **R3x OS** by [M-Industries](https://mindustries.org).
 
-## Was drin ist
-- **MFD**: Rundinstrumente, Drehzahlband, Geschwindigkeit, Drosselklappe, Batterie, Warngrenzen, Einheiten per Antippen.
-- **NAVIGATION**: OpenStreetMap, Zielsuche, Handy-GPS (Position, Kurs, Genauigkeit), Splitscreen mit MFD oder Musik.
-- **MEDIA**: Musik vom Handy („MUSIK WÄHLEN“ öffnet die Android-Dateiauswahl; die Auswahl gilt bis zum Schließen der App).
-- **EINSTELLUNGEN**: Consult-Adapter und Fahrzeug, 5 Sprachen, 6 Schriften, 6 Designs, Kontrast/Helligkeit/Farbton.
-- **Einrichtungsassistent**: Sprache → Fahrzeug → Bluetooth-Adapter suchen und mit PIN koppeln → Verbindungstest → Drosselklappe einlernen → Sensoren → Einheiten → Aussehen.
-- **Demo-Modus** ohne Auto. Querformat, Vollbild, Bildschirm bleibt an.
+R3x Mobile is **read-only**: it never writes to the engine control unit (ECU).
 
-## Was es gegenüber R34 OS am Pi nicht gibt
-- Kein Reiter **APPS** (Freeware-Starter).
-- Kein WLAN-Panel, kein USB-Update, kein Neustart/Ausschalten, keine Zündungs-Abschaltung, keine Diagnose-Aufzeichnung.
-- Kein USB-Consult-Kabel, kein ESP32 (Ladedruck/Öl). Diese Werte kommen nur, wenn das Steuergerät sie liefert (Demo).
-- Link G4, Haltech und Power FC: in der Auswahl als „NUR R34 OS (PI)“ markiert.
+## Features
+- **MFD**: boost, oil and water temperature gauges, RPM bar with shift light, speed, throttle, battery, max values, warning limits
+- **Navigation**: OpenStreetMap with destination search and phone GPS, split view with MFD or music
+- **Media**: music stored on your phone
+- **Setup wizard**: language → vehicle → pair Bluetooth adapter → connection test → throttle calibration → units → look
+- Portrait and landscape, 6 designs, 6 fonts, 5 languages (EN / DE / ES / EL / JA)
+- **Demo mode** without a car
 
-## Aufbau
-- `src/App.tsx`, `src/Setup.tsx`: Oberfläche aus R34 OS 3.221. App-Unterschiede hängen am Schalter `APP` in `src/platform.ts`.
-- `src/mobile/backend.ts`: ersetzt `backend/server.py` + `ecu.py`. Beantwortet `/api/…` und `/stream` direkt im Handy.
-- `src/mobile/consult.ts`: Consult-Protokoll (gleiche Logik wie `backend/consult.py`).
-- `src/mobile/bt.ts`: Bluetooth-Seriell. Auf dem Handy das native Plugin, im Browser ein simulierter Consult-Adapter.
-- `src/mobile/music.ts`: Musikauswahl vom Handy.
-- `android/app/src/main/java/org/mindustries/r3xmfd/BluetoothSerialPlugin.java`: Suchen, Koppeln mit PIN, RFCOMM/SPP, Bildschirm an.
-- `.github/workflows/android.yml`: baut die APK automatisch auf GitHub.
+## Supported vehicles and adapters
+| | |
+|---|---|
+| ECUs | Nissan Consult I: R32 / R33 / R34 stock, Nistune, e-manage / F-CON iS |
+| R3x OS (Raspberry Pi) only | Link G4 / G4+ / G4X, Haltech Elite / Nexus, Apexi Power FC |
+| Adapter | Bluetooth Consult adapter with serial profile (SPP), e.g. HC-05 based, PIN usually 1234 |
+| Phone | Android 7 or newer |
 
-## Bauen
-- **Auf GitHub (empfohlen):** Ordnerinhalt in ein Repository hochladen. Der Workflow „Android APK“ startet automatisch. Ergebnis unter Actions → Lauf → Artifacts → `r3x-mfd-mobile-apk`.
-- **Browser-Vorschau** mit simuliertem Adapter: `npm install && npm run dev`. Im Assistenten „HC-05 (Simulator)“ wählen, PIN 1234.
-- **Lokal:** Android Studio, `npm install && npm run sync`, dann den Ordner `android` öffnen → Build → APK.
-- **Play Store:** vier Secrets im Repository eintragen (`R3X_KEYSTORE_BASE64`, `R3X_KEYSTORE_PASSWORD`, `R3X_KEY_ALIAS`, `R3X_KEY_PASSWORD`). Dann baut der Workflow zusätzlich das signierte Bundle `r3x-mfd-mobile-aab`.
+## Download
+Releases are published by M-Industries only. Install the APK from the official release page and allow "Install unknown apps" when asked.
 
-App-ID `org.mindustries.r3xmfd`, Version 4.0 (versionCode 40). Ersetzt beim Installieren die bisherige R3x MFD Mobile 3.19.
+## Quality and testing
+- **Protocol tests**: every build runs automated tests of the Consult protocol – register conversion, throttle calibration, handshake with a simulated ECU, and error cases (ECU silent, wrong echo, connection loss and reconnect). A build with a failing test is not published.
+- **Shared protocol logic** with R3x OS: simulation test suite (130/130 test cases passed for release 3.22), hardware-in-the-loop test protocol for a real ECU, and a continuous endurance run on a Raspberry Pi since release 3.1.
+- **Signed releases**: all release builds are signed with the M-Industries key.
+
+## Changelog
+### 4.0 beta
+- First release based on the R3x OS user interface (MFD, navigation, media, settings, setup wizard)
+- Consult over Bluetooth (SPP) with pairing by PIN, demo mode
+- Portrait and landscape layouts
+- App icon and name "R3x Mobile"
+- Automated protocol tests in the build
+
+## Project structure
+| Path | Content |
+|---|---|
+| `src/App.tsx`, `src/Setup.tsx` | User interface (shared with R3x OS; app differences behind the `APP` switch in `src/platform.ts`) |
+| `src/mobile/backend.ts` | Data layer on the phone: vehicle profiles, settings, GPS, destination search |
+| `src/mobile/consult.ts` | Consult protocol |
+| `src/mobile/*.test.ts` | Automated protocol tests |
+| `src/mobile/bt.ts` | Bluetooth serial: native plugin on the phone, simulated adapter in the browser and in tests |
+| `android/…/BluetoothSerialPlugin.java` | Android plugin: discovery, pairing with PIN, RFCOMM/SPP, keep screen on |
+| `.github/workflows/android.yml` | Build, tests, signing, releases |
+
+## Build (M-Industries internal)
+- Browser preview with simulated adapter: `npm install && npm run dev` (choose "HC-05 (Simulator)", PIN 1234)
+- Type check and tests: `npm run check`
+- APK: pushed to GitHub, the workflow "Android APK" builds, tests and signs it; a new tag creates a release with the APK.
+
+## License
+Proprietary freeware – © 2026 M-Industries LLC. Free to use; copying, modifying and redistributing are not permitted. See [LICENSE](LICENSE).
+Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

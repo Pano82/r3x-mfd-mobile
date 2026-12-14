@@ -15,7 +15,7 @@ type Scan = { consult: string; can: string[]; serial: string[]; suggest: string[
 
 const W = {
   de: {
-    piOnly: "", piOnlyMsg: "", welcome: "WILLKOMMEN", welcomeSub: "Richten wir dein R34 OS in wenigen Schritten ein.", lang: "SPRACHE",
+    piOnly: "", piOnlyMsg: "", welcome: "WILLKOMMEN", welcomeSub: "Richten wir dein R3x OS in wenigen Schritten ein.", lang: "SPRACHE",
     wifi: "WLAN", wifiSub: "Für Karte, Apps und Streaming. Geht auch später.",
     ecu: "FAHRZEUG & STEUERGERÄT", ecuSub: "Wähle dein Steuergerät – oder lass suchen (Zündung an).",
     auto: "AUTOMATISCH SUCHEN", scanning: "SUCHE …", foundConsult: "Consult-Steuergerät gefunden – bitte Fahrzeug wählen:",
@@ -39,7 +39,7 @@ const W = {
     vehicle: "FAHRZEUG", change: "ÄNDERN", runSetup: "EINRICHTUNG STARTEN", rpm: "DREHZAHL", water: "WASSER", volt: "BATTERIE",
   },
   en: {
-    piOnly: "", piOnlyMsg: "", welcome: "WELCOME", welcomeSub: "Let's set up your R34 OS in a few steps.", lang: "LANGUAGE",
+    piOnly: "", piOnlyMsg: "", welcome: "WELCOME", welcomeSub: "Let's set up your R3x OS in a few steps.", lang: "LANGUAGE",
     wifi: "WI-FI", wifiSub: "For maps, apps and streaming. You can also do this later.",
     ecu: "VEHICLE & ECU", ecuSub: "Choose your ECU – or let the system search (ignition on).",
     auto: "AUTO DETECT", scanning: "SEARCHING …", foundConsult: "Consult ECU found – please choose your vehicle:",
@@ -63,7 +63,7 @@ const W = {
     vehicle: "VEHICLE", change: "CHANGE", runSetup: "RUN SETUP", rpm: "RPM", water: "WATER", volt: "BATTERY",
   },
   es: {
-    piOnly: "", piOnlyMsg: "", welcome: "BIENVENIDO", welcomeSub: "Configuremos tu R34 OS en pocos pasos.", lang: "IDIOMA",
+    piOnly: "", piOnlyMsg: "", welcome: "BIENVENIDO", welcomeSub: "Configuremos tu R3x OS en pocos pasos.", lang: "IDIOMA",
     wifi: "WI-FI", wifiSub: "Para mapa, apps y streaming. También puedes hacerlo más tarde.",
     ecu: "VEHÍCULO Y CENTRALITA", ecuSub: "Elige tu centralita – o deja que el sistema la busque (contacto puesto).",
     auto: "BUSCAR AUTOMÁTICAMENTE", scanning: "BUSCANDO …", foundConsult: "Centralita Consult encontrada – elige tu vehículo:",
@@ -87,7 +87,7 @@ const W = {
     vehicle: "VEHÍCULO", change: "CAMBIAR", runSetup: "INICIAR CONFIGURACIÓN", rpm: "RPM", water: "AGUA", volt: "BATERÍA",
   },
   el: {
-    piOnly: "", piOnlyMsg: "", welcome: "ΚΑΛΩΣ ΗΡΘΕΣ", welcomeSub: "Ας ρυθμίσουμε το R34 OS σε λίγα βήματα.", lang: "ΓΛΩΣΣΑ",
+    piOnly: "", piOnlyMsg: "", welcome: "ΚΑΛΩΣ ΗΡΘΕΣ", welcomeSub: "Ας ρυθμίσουμε το R3x OS σε λίγα βήματα.", lang: "ΓΛΩΣΣΑ",
     wifi: "WI-FI", wifiSub: "Για χάρτη, εφαρμογές και streaming. Γίνεται και αργότερα.",
     ecu: "ΟΧΗΜΑ & ΕΓΚΕΦΑΛΟΣ", ecuSub: "Διάλεξε τον εγκέφαλο – ή άφησε το σύστημα να ψάξει (μίζα ανοιχτή).",
     auto: "ΑΥΤΟΜΑΤΗ ΑΝΑΖΗΤΗΣΗ", scanning: "ΑΝΑΖΗΤΗΣΗ …", foundConsult: "Βρέθηκε εγκέφαλος Consult – διάλεξε όχημα:",
@@ -111,7 +111,7 @@ const W = {
     vehicle: "ΟΧΗΜΑ", change: "ΑΛΛΑΓΗ", runSetup: "ΕΚΚΙΝΗΣΗ ΡΥΘΜΙΣΗΣ", rpm: "ΣΤΡΟΦΕΣ", water: "ΝΕΡΟ", volt: "ΜΠΑΤΑΡΙΑ",
   },
   ja: {
-    piOnly: "", piOnlyMsg: "", welcome: "ようこそ", welcomeSub: "数ステップで R34 OS を設定しましょう。", lang: "言語",
+    piOnly: "", piOnlyMsg: "", welcome: "ようこそ", welcomeSub: "数ステップで R3x OS を設定しましょう。", lang: "言語",
     wifi: "WI-FI", wifiSub: "地図・アプリ・ストリーミング用。後でも設定できます。",
     ecu: "車両と ECU", ecuSub: "ECU を選ぶか、自動検索してください（イグニッション ON）。",
     auto: "自動検索", scanning: "検索中 …", foundConsult: "Consult ECU を検出 – 車両を選んでください：",
@@ -138,11 +138,11 @@ const W = {
 // App: eigene Begrüßung; CAN- und Power-FC-Steuergeräte gibt es (noch) nur am Pi
 if (APP) {
   const X: Record<Lang, { welcomeSub: string; piOnly: string; piOnlyMsg: string }> = {
-    de: { welcomeSub: "Richten wir R3x Mobile in wenigen Schritten ein.", piOnly: "NUR R34 OS (PI)", piOnlyMsg: "geht in der App noch nicht – nur mit R34 OS am Raspberry Pi." },
-    en: { welcomeSub: "Let's set up R3x Mobile in a few steps.", piOnly: "R34 OS (PI) ONLY", piOnlyMsg: "is not available in the app yet – only with R34 OS on the Raspberry Pi." },
-    es: { welcomeSub: "Configuremos R3x Mobile en pocos pasos.", piOnly: "SOLO R34 OS (PI)", piOnlyMsg: "aún no está disponible en la app – solo con R34 OS en la Raspberry Pi." },
-    el: { welcomeSub: "Ας ρυθμίσουμε το R3x Mobile σε λίγα βήματα.", piOnly: "ΜΟΝΟ R34 OS (PI)", piOnlyMsg: "δεν είναι ακόμη διαθέσιμο στην εφαρμογή – μόνο με R34 OS στο Raspberry Pi." },
-    ja: { welcomeSub: "数ステップで R3x Mobile を設定しましょう。", piOnly: "R34 OS（Pi）のみ", piOnlyMsg: "はアプリではまだ使えません – Raspberry Pi の R34 OS のみ対応。" },
+    de: { welcomeSub: "Richten wir R3x Mobile in wenigen Schritten ein.", piOnly: "NUR R3x OS (PI)", piOnlyMsg: "geht in der App noch nicht – nur mit R3x OS am Raspberry Pi." },
+    en: { welcomeSub: "Let's set up R3x Mobile in a few steps.", piOnly: "R3x OS (PI) ONLY", piOnlyMsg: "is not available in the app yet – only with R3x OS on the Raspberry Pi." },
+    es: { welcomeSub: "Configuremos R3x Mobile en pocos pasos.", piOnly: "SOLO R3x OS (PI)", piOnlyMsg: "aún no está disponible en la app – solo con R3x OS en la Raspberry Pi." },
+    el: { welcomeSub: "Ας ρυθμίσουμε το R3x Mobile σε λίγα βήματα.", piOnly: "ΜΟΝΟ R3x OS (PI)", piOnlyMsg: "δεν είναι ακόμη διαθέσιμο στην εφαρμογή – μόνο με R3x OS στο Raspberry Pi." },
+    ja: { welcomeSub: "数ステップで R3x Mobile を設定しましょう。", piOnly: "R3x OS（Pi）のみ", piOnlyMsg: "はアプリではまだ使えません – Raspberry Pi の R3x OS のみ対応。" },
   };
   for (const k of Object.keys(X) as Lang[]) Object.assign(W[k], X[k]);
 }
