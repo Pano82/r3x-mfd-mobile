@@ -32,7 +32,7 @@ Releases are published by M-Industries only. Install the APK from the official r
 ## Changelog
 ### 4.0 beta
 - First release based on the R3x OS user interface (MFD, navigation, media, settings, setup wizard)
-- Consult over Bluetooth (SPP) with pairing by PIN, demo mode
+- Consult over Bluetooth needed (SPP) with pairing by PIN, demo mode
 - Portrait and landscape layouts
 - App icon and name "R3x Mobile"
 - Automated protocol tests in the build
